@@ -26,8 +26,7 @@ const isPublic = src.startsWith("/");
 
 // TODO temporary workaround for images dynamic import
 // https://github.com/withastro/astro/issues/3373
-// biome-ignore lint/suspicious/noImplicitAnyLet: <check later>
-let img: ImageMetadata | undefined = undefined;
+let img: ImageMetadata | undefined;
 if (src !== "" && isLocal) {
 	const files = import.meta.glob<ImageMetadata>("../../**", {
 		import: "default",
@@ -41,10 +40,9 @@ if (src !== "" && isLocal) {
 			`\n[ERROR] Image file not found: ${normalizedPath.replace("../../", "src/")}`,
 		);
 		const missingPath = normalizedPath.replace("../../", "src/");
-		throw new ReferenceError(`Image not found: ${missingPath}`);
-	} else {
-	  img = await file();
+		throw new Error(`Image not found: ${missingPath}`);
 	}
+	img = await file();
 }
 
 const imageClass = "w-full h-full object-cover";
