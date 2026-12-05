@@ -87,6 +87,3 @@ Todos los comandos se ejecutan desde la raíz del proyecto, desde una terminal:
 | `pnpm new-post <nombre-de-archivo>` | Crea una nueva entrada                            |
 | `pnpm astro ...`                    | Ejecuta comandos CLI como `astro add`, `astro check` |
 | `pnpm astro --help`                 | Obtén ayuda para usar el CLI de Astro             |
-
-
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fsaicaca%2Ffuwari.svg?type=large&issueType=license)](https://app.fossa.com/projects/git%2Bgithub.com%2Fsaicaca%2Ffuwari?ref=badge_large&issueType=license)
